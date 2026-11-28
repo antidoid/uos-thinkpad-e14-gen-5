@@ -28,6 +28,9 @@ modules:
 
   # Remove libfprint which conflicts with libfprint-tod
   - type: dnf
+    repos:
+      copr:
+        - antiderivative/libfprint-tod-goodix-0.0.9
     replace:
       - from-repo: copr:copr.fedorainfracloud.org:antiderivative:libfprint-tod-goodix-0.0.9
         packages:
