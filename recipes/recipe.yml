@@ -44,10 +44,6 @@ modules:
       - zsh-syntax-highlighting
       - zoxide
       - libevdev-devel
-      - plasma-bigscreen-wayland
-      - plasma-workspace
-      - plasma-nm
-      - kde-connect
 
   - type: default-flatpaks
     configurations:
@@ -55,20 +51,18 @@ modules:
         repo:
           title: Flathub (system)
         install:
-          - org.gnome.Snapshot
-          - org.gnome.Evince
-          - org.gnome.Weather
-          - org.gnome.Calendar
+          - io.github.cosmic_utils.camera
+          - org.gnome.Papers
+          - com.jwestall.Forecast
+          - org.cosmic_utils.enroll
           - com.github.tchx84.Flatseal
           - com.github.tenderowl.frog
-          - com.stremio.Stremio
           - nz.mega.MEGAsync
           - org.libreoffice.LibreOffice
           - com.rtosta.zapzap
           - dev.zed.Zed
-          - io.missioncenter.MissionCenter
           - app.zen_browser.zen
-          - rocks.shy.VacuumTube
+          - it.mijorus.gearlever
 
   # Install homebrew
   - type: brew
@@ -91,7 +85,6 @@ modules:
     system:
       enabled:
         - evremap@thinkpadkeyboard.service
-        - evremap@firetv.service
         - fprintd.service
     user:
       enabled:
