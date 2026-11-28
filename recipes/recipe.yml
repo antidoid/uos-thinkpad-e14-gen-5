@@ -10,7 +10,18 @@ description: This is my personal OS image for my lenovo thinkpad e14 gen 5.
 base-image: ghcr.io/razorfinos-org/razorfin-dx
 image-version: stable
 
+# module configuration, executed in order
+# you can include multiple instances of the same module
 modules:
+  - type: files
+    files:
+      - source: system
+        destination:
+          / # copies files/system/* (* means everything inside it) into your image's root folder /
+          # put configuration files you want in /usr/etc/ inside the image
+          # while putting files in /etc/ is done on booted system by system administrators.
+          # read more about this in files module reference.
+
   - type: fonts
     fonts:
       nerd-fonts:
@@ -51,18 +62,25 @@ modules:
         repo:
           title: Flathub (system)
         install:
-          - io.github.cosmic_utils.camera
-          - org.gnome.Papers
-          - com.jwestall.Forecast
-          - org.cosmic_utils.enroll
+          - org.gnome.gitlab.somas.Apostrophe
+          - org.gnome.Snapshot
+          - org.gnome.Evince
+          - org.gnome.Loupe
+          - org.gnome.Calculator
+          - org.gnome.TextEditor
+          - org.gnome.Weather
+          - org.gnome.Calendar
           - com.github.tchx84.Flatseal
           - com.github.tenderowl.frog
+          - com.spotify.Client
+          - com.stremio.Stremio
           - nz.mega.MEGAsync
           - org.libreoffice.LibreOffice
+          - org.mozilla.firefox
           - com.rtosta.zapzap
           - dev.zed.Zed
+          - io.missioncenter.MissionCenter
           - app.zen_browser.zen
-          - it.mijorus.gearlever
 
   # Install homebrew
   - type: brew
@@ -72,22 +90,17 @@ modules:
 
   - type: files
     files:
-      - source: system
-        destination: /
       - source: evremap/usr
         destination: /usr/lib/systemd/system
       - source: evremap/bin
         destination: /usr/bin
       - source: evremap/etc
         destination: /etc
-
+    
   - type: systemd
     system:
       enabled:
-        - evremap@thinkpadkeyboard.service
+        - evremap.service
         - fprintd.service
-    user:
-      enabled:
-        - waydroid-session.service
-
+    
   - type: signing # this sets up the proper policy & signing files for signed images to work fully

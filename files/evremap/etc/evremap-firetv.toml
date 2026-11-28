@@ -1,5 +1,0 @@
-device_name = "d0:39:57:37:fe:94"
-
-[[remap]]
-input = ["KEY_KPENTER"]
-output = ["KEY_ENTER"]
