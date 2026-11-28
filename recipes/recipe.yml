@@ -33,6 +33,7 @@ modules:
         - atim/lazygit
         - antiderivative/libfprint-tod-goodix-0.0.9
     remove:
+      auto-remove: false
       packages:
         - libfprint
     install:
