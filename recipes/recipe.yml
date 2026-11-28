@@ -26,17 +26,20 @@ modules:
       nerd-fonts:
         - Iosevka
 
+  # Remove libfprint which conflicts with libfprint-tod
+  - type: dnf
+    replace:
+      - from-repo: https://copr.fedorainfracloud.org/coprs/antiderivative/libfprint-tod-goodix-0.0.9/repo/fedora-%OS_VERSION%/antiderivative-libfprint-tod-goodix-0.0.9-fedora-%OS_VERSION%.repo
+        packages:
+          - old: libfprint
+            new: libfprint-tod
+
   - type: dnf
     repos:
       copr:
         - atim/starship
         - atim/lazygit
         - antiderivative/libfprint-tod-goodix-0.0.9
-    replace:
-      - from-repo: antiderivative/libfprint-tod-goodix-0.0.9
-        packages:
-          - old: libfprint
-            new: libfprint-tod
     remove:
       auto-remove: false
       packages: []
