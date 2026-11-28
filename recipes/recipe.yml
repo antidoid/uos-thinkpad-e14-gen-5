@@ -32,14 +32,16 @@ modules:
         - atim/starship
         - atim/lazygit
         - antiderivative/libfprint-tod-goodix-0.0.9
+    replace:
+      - from-repo: antiderivative/libfprint-tod-goodix-0.0.9
+        packages:
+          - old: libfprint
+            new: libfprint-tod
     remove:
       auto-remove: false
-      packages:
-        - libfprint
+      packages: []
     install:
       packages:
-        - fprintd
-        - libfprint-tod
         - libfprint-tod-goodix
         - bat
         - btop
