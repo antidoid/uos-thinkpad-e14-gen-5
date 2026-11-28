@@ -14,6 +14,13 @@ image-version: stable
 # module configuration, executed in order
 # you can include multiple instances of the same module
 modules:
+  - type: os-release
+    properties:
+      ID: piyos
+      NAME: PiyOS
+      PRETTY_NAME: PiyOS
+      ID_LIKE: fedora
+
   - type: fonts
     fonts:
       nerd-fonts:
