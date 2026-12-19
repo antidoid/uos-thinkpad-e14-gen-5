@@ -73,11 +73,9 @@ modules:
         install:
           - io.github.cosmic_utils.camera
           - org.gnome.Papers
-          - com.jwestall.Forecast
           - org.cosmic_utils.enroll
           - com.github.tchx84.Flatseal
           - com.github.tenderowl.frog
-          - nz.mega.MEGAsync
           - org.libreoffice.LibreOffice
           - com.rtosta.zapzap
           - dev.zed.Zed
